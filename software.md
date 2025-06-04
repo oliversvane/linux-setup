@@ -7,6 +7,18 @@ Make it so the following packages are always added to the development group in t
 - ruff
 - mypy
 - black
-- 
+  
 ### nim
+
+
+## IDE
+### neovim
+### vscode
+
+
+## General Software
+- Docker
+- tmux
+- firefox
+- latex
 
