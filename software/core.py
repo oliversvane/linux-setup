@@ -21,7 +21,8 @@ PACMAN_PKGS = [
     "noto-fonts",
     "waybar",
     "yazi",
-    "ghostty"
+    "ghostty",
+    "wl-clip-persist"
 ]
 
 YAY_PKGS = [

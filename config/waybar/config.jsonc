@@ -84,6 +84,7 @@
 	"window-rewrite": {
 	    "class<firefox>": "",
 	    "kitty": "",
+	    "ghostty": "",
 	    "title<.*nvim.*>": "󰅩", 
 	},
 
