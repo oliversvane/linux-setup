@@ -1,62 +1,132 @@
+/* ===== Tokyonight (Moon) palette from your config ===== */
+@define-color bg        #222436;
+@define-color fg        #c8d3f5;
+@define-color cursor    #c8d3f5;
+@define-color select_bg #2d3f76;
+@define-color select_fg #c8d3f5;
 
+/* palette 0-15 */
+@define-color black     #1b1d2b;  /* 0 */
+@define-color red       #ff757f;  /* 1 */
+@define-color green     #c3e88d;  /* 2 */
+@define-color yellow    #ffc777;  /* 3 */
+@define-color blue      #82aaff;  /* 4 */
+@define-color magenta   #c099ff;  /* 5 */
+@define-color cyan      #86e1fc;  /* 6 */
+@define-color gray      #828bb8;  /* 7 */
+@define-color br_black  #444a73;  /* 8 */
+@define-color br_red    #ff8d94;  /* 9 */
+@define-color br_green  #c7fb6d;  /* 10 */
+@define-color br_yellow #ffd8ab;  /* 11 */
+@define-color br_blue   #9ab8ff;  /* 12 */
+@define-color br_magenta #caabff; /* 13 */
+@define-color br_cyan   #b2ebff;  /* 14 */
+@define-color white     #c8d3f5;  /* 15 */
 
+/* ===== Base ===== */
 * {
-    font-family: FontAwesome, Roboto, Helvetica, Arial, sans-serif;
-    font-size: 10px;
-    color: #ffffff;
-    background-color: rgb(43, 48, 59);
-    
+  font-family: FontAwesome, Roboto, Helvetica, Arial, sans-serif;
+  font-size: 10px;
 
+  /* Use theme defaults */
+  color: @fg;
+  background-color: @bg;
+
+  border: 0;
+  margin: 0;
+  padding: 0;
 }
-window#waybar>box {
-    padding:0 10px 0 10px;
+
+/* Waybar container */
+window#waybar {
+  background-color: @bg;
+  color: @fg;
 }
+
+window#waybar > box {
+  padding: 0 10px;
+}
+
+/* Selection-ish (some modules use this) */
+#tray menu,
+#tray menu * {
+  background-color: @select_bg;
+  color: @select_fg;
+}
+
+/* ===== Animations ===== */
 @keyframes blink {
-    to {
-        color: #f53c3c;
-    }
+  to { color: @red; }
 }
 
 #battery.critical:not(.charging) {
-    animation-name: blink;
-    animation-duration: 0.5s;
-    animation-timing-function: steps(12);
-    animation-iteration-count: infinite;
-    animation-direction: alternate;
+  animation-name: blink;
+  animation-duration: 0.5s;
+  animation-timing-function: steps(12);
+  animation-iteration-count: infinite;
+  animation-direction: alternate;
 }
 
-#workspaces{
-    background-color: transparent;
-    margin: 0px;
-    padding: 0;
-    border: 0;
-    padding-left: 30px;
-
-}
-#workspaces *{
-    background-color: transparent;
-    margin: 0px;
-    padding: 0;
-    border: 0;
-
+/* ===== Workspaces ===== */
+#workspaces {
+  background-color: transparent;
+  padding-left: 30px;
 }
 
+#workspaces * {
+  background-color: transparent;
+}
 
 #workspaces button {
-    background-color: transparent;
-    padding: 0px;
-    border-radius:1px;
-    padding-left: 5px;
-    padding-right: 10px;
+  background-color: transparent;
+  color: @gray;
+  padding-left: 5px;
+  padding-right: 10px;
+  border-radius: 2px;
 }
 
+/* Hover: subtle highlight */
+#workspaces button:hover {
+  background-color: @br_black;
+  color: @fg;
+}
 
+/* Active workspace: invert like you had, but using theme colors */
 #workspaces button.active {
-    color: rgb(43, 48, 59);
-
-    background-color: #fff;
+  background-color: @fg;
+  color: @bg;
 }
 
-#workspaces button.active *{
-    color: rgb(43, 48, 59);
+#workspaces button.active * {
+  color: @bg;
 }
+
+/* Urgent workspace (if your compositor sets it) */
+#workspaces button.urgent {
+  background-color: @red;
+  color: @bg;
+}
+
+/* ===== Common module styling (optional but nice) ===== */
+#clock,
+#battery,
+#network,
+#pulseaudio,
+#cpu,
+#memory,
+#temperature,
+#backlight,
+#tray {
+  padding: 0 8px;
+  color: @fg;
+}
+
+/* Example accents (tweak/remove if you don't want them) */
+#clock { color: @cyan; }
+#network { color: @blue; }
+#pulseaudio { color: @magenta; }
+
+#battery.charging { color: @green; }
+#battery.warning:not(.charging) { color: @yellow; }
+#battery.critical:not(.charging) { color: @red; }
+

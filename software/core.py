@@ -1,5 +1,4 @@
 #!/usr/bin/env python3
-
 import subprocess
 import shutil
 import sys
@@ -22,7 +21,9 @@ PACMAN_PKGS = [
     "waybar",
     "yazi",
     "ghostty",
-    "wl-clip-persist"
+    "wl-clip-persist",
+    "zip",
+    "unzip"
 ]
 
 YAY_PKGS = [

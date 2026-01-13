@@ -67,14 +67,14 @@
         "format-icons": {
 	    "default": ["", "", ""]
         },
-        "on-click": "pavucontrol",
 	"tooltip":false,
     },
     "bluetooth": {
 	"format": "",
 	"format-disabled": "󰂲",
 	"format-connected": " {num_connections} connected",
-	"tooltip":false
+	"tooltip":false,
+	"on-click":"overskride"
 	},
     "hyprland/workspaces": {
 	"format": "{icon} {windows}",

@@ -24,8 +24,11 @@ PACMAN_PKGS = [
     "docker-compose",
     "tmux",
     "uv",
+    "ruff",
+    "ty",
     "neovim",
     "openscad",
+    "ripgrep"
 ]
 
 YAY_PKGS = [
