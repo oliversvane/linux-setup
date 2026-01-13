@@ -21,6 +21,7 @@ PACMAN_PKGS = [
     "noto-fonts",
     "waybar",
     "yazi",
+    "ghostty"
 ]
 
 YAY_PKGS = [
