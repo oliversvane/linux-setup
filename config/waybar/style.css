@@ -1,0 +1,62 @@
+
+
+* {
+    font-family: FontAwesome, Roboto, Helvetica, Arial, sans-serif;
+    font-size: 10px;
+    color: #ffffff;
+    background-color: rgb(43, 48, 59);
+    
+
+}
+window#waybar>box {
+    padding:0 10px 0 10px;
+}
+@keyframes blink {
+    to {
+        color: #f53c3c;
+    }
+}
+
+#battery.critical:not(.charging) {
+    animation-name: blink;
+    animation-duration: 0.5s;
+    animation-timing-function: steps(12);
+    animation-iteration-count: infinite;
+    animation-direction: alternate;
+}
+
+#workspaces{
+    background-color: transparent;
+    margin: 0px;
+    padding: 0;
+    border: 0;
+    padding-left: 30px;
+
+}
+#workspaces *{
+    background-color: transparent;
+    margin: 0px;
+    padding: 0;
+    border: 0;
+
+}
+
+
+#workspaces button {
+    background-color: transparent;
+    padding: 0px;
+    border-radius:1px;
+    padding-left: 5px;
+    padding-right: 10px;
+}
+
+
+#workspaces button.active {
+    color: rgb(43, 48, 59);
+
+    background-color: #fff;
+}
+
+#workspaces button.active *{
+    color: rgb(43, 48, 59);
+}

@@ -1,0 +1,92 @@
+// -*- mode: jsonc -*-
+{   
+    "output": "eDP-1",
+    "height": 24,
+    "spacing": 10, // Gaps between modules (4px)
+    "modules-left": [
+		"battery",
+		"cpu",
+		"memory",
+		"hyprland/workspaces",
+	],
+    "modules-center": [
+		"clock",
+        
+    ],
+    "modules-right": [
+	"bluetooth",
+        "pulseaudio",
+        "network",
+        "power-profiles-daemon",
+    ],
+    "clock": {
+	"format":"{:%d %H:%M}", 
+        "tooltip-format": "<big>{:%Y %B}</big>\n<tt><small>{calendar}</small></tt>",
+        "format-alt": "{:%Y-%m-%d}"
+    },
+    "cpu": {
+        "format": "{usage}% ",
+        "tooltip": true
+    },
+    "memory": {
+        "format": "{}% 󰗮"
+    },
+    "battery": {
+        "states": {
+            "warning": 30,
+            "critical": 15
+        },
+        "format": "{capacity}% 󰁹",
+        "format-plugged": "{capacity}% ",
+        "format-alt": "{time}",
+	"tooltip":false
+    },
+    "power-profiles-daemon": {
+      "format": "{icon}",
+      "tooltip": false,
+      "format-icons": {
+        "default": "",
+        "performance": "",
+        "balanced": "",
+        "power-saver": ""
+      }
+    },
+    "network": {
+        "format-wifi": "{signalStrength}% ",
+        "format-ethernet": "{ipaddr}/{cidr}",
+        "tooltip": false,
+        "format-linked": "{ifname} (No IP)",
+        "format-disconnected": "Disconnected ⚠",
+        "format-alt": "{ifname}: {ipaddr}/{cidr}, {essid}"
+    },
+    "pulseaudio": {
+        "format": "{volume}% {icon} {format_source}",
+        "format-muted": " {format_source}",
+        "format-source": "",
+        "format-source-muted": "",
+        "format-icons": {
+	    "default": ["", "", ""]
+        },
+        "on-click": "pavucontrol",
+	"tooltip":false,
+    },
+    "bluetooth": {
+	"format": "",
+	"format-disabled": "󰂲",
+	"format-connected": " {num_connections} connected",
+	"tooltip":false
+	},
+    "hyprland/workspaces": {
+	"format": "{icon} {windows}",
+	"format-window-separator": "  ",
+	"all-outputs":true,
+	"window-rewrite-default": "",
+	"window-rewrite": {
+	    "class<firefox>": "",
+	    "kitty": "",
+	    "title<.*nvim.*>": "󰅩", 
+	},
+
+    }
+}
+
