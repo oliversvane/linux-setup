@@ -5,10 +5,21 @@ return {
     opts = {
       formatters_by_ft = {
         lua = { "stylua" },
-        python = { "isort", "black", "ruff" },
-        rust = { "rustfmt", lsp_format = "fallback" },
-        javascript = { "prettierd", "prettier", stop_after_first = true },
+        python = { "isort", "ruff" },
+	yaml = { "prettier" },
+	markdown = { "prettier" },
+	json = { "prettier" },
+	jsonc = { "prettier" },
+	html = { "prettier" },
+	css = { "prettier" },
+	scss = { "prettier" },
+	sh = { "shfmt" },
+
       },
+    },
+    format_on_save = {
+        lsp_fallback = true,
+        timeout_ms = 500,
     },
   },
 }

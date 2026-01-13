@@ -28,7 +28,11 @@ PACMAN_PKGS = [
     "ty",
     "neovim",
     "openscad",
-    "ripgrep"
+    "ripgrep",
+    "markdownlint-cli",
+    "pyright",
+    "nodejs",
+    "npm"
 ]
 
 YAY_PKGS = [
@@ -41,7 +45,6 @@ def _require(attr: str):
         print(f"Error: core.py is missing required function: {attr}")
         sys.exit(1)
     return getattr(core, attr)
-
 
 def main() -> int:
     install_pacman_packages = _require("install_pacman_packages")
