@@ -11,6 +11,8 @@ Expected core.py interface (same as the core installer script):
 from __future__ import annotations
 
 import sys
+import subprocess
+import getpass
 
 try:
     import core  # core.py in the same dir
@@ -20,8 +22,6 @@ except Exception as e:
 
 
 PACMAN_PKGS = [
-    "docker",
-    "docker-compose",
     "tmux",
     "uv",
     "ruff",
@@ -46,12 +46,45 @@ def _require(attr: str):
         sys.exit(1)
     return getattr(core, attr)
 
+
+def setup_docker_arch(install_pacman_packages) -> None:
+    """
+    Arch Linux Docker setup:
+    1. Install docker + docker-compose
+    2. Enable & start docker.service
+    3. Add current user to docker group (if needed)
+    """
+
+    # 1) Install packages
+    install_pacman_packages(["docker", "docker-compose"])
+
+    # 2) Enable + start docker daemon
+    subprocess.run(
+        ["sudo", "systemctl", "enable", "--now", "docker"],
+        check=True,
+    )
+
+    # 3) Ensure user is in docker group
+    user = getpass.getuser()
+
+    groups = subprocess.check_output(["groups", user], text=True)
+    if "docker" not in groups:
+        print(f"Adding {user} to docker group (re-login required)")
+        subprocess.run(
+            ["sudo", "usermod", "-aG", "docker", user],
+            check=True,
+        )
+    else:
+        print(f"{user} already in docker group")
+
+
 def main() -> int:
     install_pacman_packages = _require("install_pacman_packages")
     install_yay = _require("install_yay")
     install_yay_packages = _require("install_yay_packages")
 
     install_pacman_packages(PACMAN_PKGS)
+    setup_docker_arch(install_pacman_packages)
     install_yay()
     install_yay_packages(YAY_PKGS)
 
