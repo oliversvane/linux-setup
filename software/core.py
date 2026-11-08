@@ -18,12 +18,16 @@ PACMAN_PKGS = [
     "qt5-wayland",
     "qt6-wayland",
     "noto-fonts",
+    "noto-fonts-emoji",
     "waybar",
     "yazi",
     "ghostty",
     "wl-clip-persist",
     "zip",
-    "unzip"
+    "unzip",
+    "mako",
+    "hyprshot",
+    "brightnessctl",
 ]
 
 YAY_PKGS = [
@@ -39,11 +43,14 @@ def run(cmd, check=True):
 
 
 def is_pacman_installed(pkg):
-    return subprocess.run(
-        ["pacman", "-Qi", pkg],
-        stdout=subprocess.DEVNULL,
-        stderr=subprocess.DEVNULL,
-    ).returncode == 0
+    return (
+        subprocess.run(
+            ["pacman", "-Qi", pkg],
+            stdout=subprocess.DEVNULL,
+            stderr=subprocess.DEVNULL,
+        ).returncode
+        == 0
+    )
 
 
 def install_pacman_packages(packages):
@@ -80,11 +87,14 @@ def install_yay():
 
 
 def is_yay_pkg_installed(pkg):
-    return subprocess.run(
-        ["yay", "-Qi", pkg],
-        stdout=subprocess.DEVNULL,
-        stderr=subprocess.DEVNULL,
-    ).returncode == 0
+    return (
+        subprocess.run(
+            ["yay", "-Qi", pkg],
+            stdout=subprocess.DEVNULL,
+            stderr=subprocess.DEVNULL,
+        ).returncode
+        == 0
+    )
 
 
 def install_yay_packages(packages):
@@ -115,4 +125,3 @@ def main():
 
 if __name__ == "__main__":
     main()
-

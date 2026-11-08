@@ -30,9 +30,9 @@ PACMAN_PKGS = [
     "openscad",
     "ripgrep",
     "markdownlint-cli",
-    "pyright",
     "nodejs",
-    "npm"
+    "npm",
+    "lazygit",
 ]
 
 YAY_PKGS = [
@@ -56,7 +56,7 @@ def setup_docker_arch(install_pacman_packages) -> None:
     """
 
     # 1) Install packages
-    install_pacman_packages(["docker", "docker-compose"])
+    install_pacman_packages(["docker", "docker-compose", "docker-buildx"])
 
     # 2) Enable + start docker daemon
     subprocess.run(
@@ -94,4 +94,3 @@ def main() -> int:
 
 if __name__ == "__main__":
     raise SystemExit(main())
-

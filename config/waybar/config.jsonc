@@ -14,10 +14,12 @@
         
     ],
     "modules-right": [
+	"custom/notifications",
 	"bluetooth",
         "pulseaudio",
-        "network",
-        "power-profiles-daemon",
+        "custom/docker",
+	"network",
+        "power-profiles-daemon"	
     ],
     "clock": {
 	"format":"{:%d %H:%M}", 
@@ -67,7 +69,7 @@
         "format-icons": {
 	    "default": ["", "", ""]
         },
-	"tooltip":false,
+	"tooltip":false
     },
     "bluetooth": {
 	"format": "",
@@ -85,9 +87,24 @@
 	    "class<firefox>": "",
 	    "kitty": "",
 	    "ghostty": "",
-	    "title<.*nvim.*>": "󰅩", 
-	},
+	    "title<.*nvim.*>": "󰅩"
+	}
 
-    }
+    },
+    "custom/notifications": {
+	"exec": "c=$(makoctl list | grep -c '^Notification'); [ \"$c\" -eq 0 ] && echo '' || echo $c",
+  	"interval": 2,
+  	"format": " {}",
+  	"tooltip": false,
+  	"on-click": "makoctl dismiss",
+  	"on-click-right": "makoctl dismiss --all"
+	},
+	"custom/docker": {
+	  "interval": 5,
+	  "return-type": "json",
+	  "exec": "bash -c 'if systemctl is-active --quiet docker.service; then echo \"{\\\"text\\\":\\\"\\\",\\\"class\\\":\\\"running\\\"}\"; else echo \"{\\\"text\\\":\\\"\\\",\\\"class\\\":\\\"stopped\\\"}\"; fi'",
+	  "on-click": "bash -c 'if systemctl is-active --quiet docker.service; then systemctl stop docker.service; else systemctl start docker.service; fi'",
+	  "tooltip": false
+	}
 }
 

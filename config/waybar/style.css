@@ -130,3 +130,18 @@ window#waybar > box {
 #battery.warning:not(.charging) { color: @yellow; }
 #battery.critical:not(.charging) { color: @red; }
 
+#custom-notifications {
+  padding: 0 8px;
+  color: #c8d3f5;
+  background: #1b1d2b;
+  border: 2px solid #82aaff;
+  border-radius: 6px;
+}
+
+#custom-docker.running {
+color: #8ec07c;
+}
+
+#custom-docker.stopped {
+color: #fb4934;
+}
