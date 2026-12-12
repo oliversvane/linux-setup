@@ -3,7 +3,9 @@
 ----------------
 
 -- https://wiki.hypr.land/configuring/core/monitors/
--- Two external 2560x1440 monitors, side by side
+-- Rule of thumb: USB-C (DisplayPort alt mode, shows up as DP-*) extends above the
+-- laptop, HDMI (HDMI-A-*) mirrors the laptop panel.
+-- USB-C: two external 2560x1440 monitors, side by side
 hl.monitor({ output = "DP-9", mode = "2560x1440@60", position = "0x0",    scale = 1 })
 hl.monitor({ output = "DP-8", mode = "2560x1440@60", position = "2560x0", scale = 1 })
 hl.monitor({ output = "DP-2", mode = "3440x1440@60", position = "850x0",  scale = 1 })
@@ -11,6 +13,11 @@ hl.monitor({ output = "DP-2", mode = "3440x1440@60", position = "850x0",  scale 
 -- Laptop panel, centered below the two externals
 local laptop_panel = { output = "eDP-1", mode = "2944x1840@60", position = "1088x1440", scale = 1 }
 hl.monitor(laptop_panel)
+
+-- HDMI: mirror the laptop panel
+for i = 1, 3 do
+    hl.monitor({ output = "HDMI-A-" .. i, mode = "preferred", position = "auto", scale = 1, mirror = "eDP-1" })
+end
 
 -- Fallback for any other monitor that gets plugged in
 hl.monitor({ output = "", mode = "preferred", position = "auto", scale = 1 })
