@@ -28,6 +28,11 @@ PACMAN_PKGS = [
     "mako",
     "hyprshot",
     "brightnessctl",
+    "network-manager-applet",
+    "playerctl",
+    "dolphin",
+    "power-profiles-daemon",
+    "ttf-jetbrains-mono",
 ]
 
 YAY_PKGS = [
