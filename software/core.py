@@ -33,6 +33,7 @@ PACMAN_PKGS = [
     "dolphin",
     "power-profiles-daemon",
     "ttf-jetbrains-mono",
+    "ttf-jetbrains-mono-nerd",
     "ttf-font-awesome",
     "ttf-roboto",
 ]
