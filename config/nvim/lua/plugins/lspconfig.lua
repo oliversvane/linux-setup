@@ -82,7 +82,7 @@ return {
 					---@param bufnr? integer
 					---@return boolean
 					local function client_supports_method(client, method, bufnr)
-						return client.supports_method(method, { bufnr = bufnr })
+						return client:supports_method(method, { bufnr = bufnr })
 					end
 
 					local client = vim.lsp.get_client_by_id(event.data.client_id)
